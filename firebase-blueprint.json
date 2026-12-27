@@ -1,0 +1,301 @@
+{
+  "entities": {
+    "ConnectionTest": {
+      "title": "ConnectionTest",
+      "description": "Minimal connectivity check document for verifying Firestore server reachability on startup.",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "description": "Connectivity marker."
+        }
+      },
+      "required": ["ok"]
+    },
+    "MultiplayerPresence": {
+      "title": "MultiplayerPresence",
+      "description": "Ephemeral online and matchmaking heartbeat status for a player session (zero PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "accountKey": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 48,
+          "pattern": "^[a-z0-9_-]+$",
+          "description": "Non-reversible normalized account hash used to deduplicate multiple tabs for the same account."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "protagonistId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["LOBBY", "MATCHING", "IN_MATCH"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "protagonistId", "status", "createdAt", "updatedAt"]
+    },
+    "MultiplayerRoom": {
+      "title": "MultiplayerRoom",
+      "description": "Real-time 1v1 10-question, 2-heart elementary math duel room state synchronized via Firestore transactions and snapshots.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 8,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "isPublic": { "type": "boolean" },
+        "baseQuestionTimeMs": {
+          "type": "integer",
+          "enum": [8000, 10000, 12000]
+        },
+        "difficultyStage": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 11
+        },
+        "phase": {
+          "type": "string",
+          "enum": ["WAITING", "COUNTDOWN", "QUESTION", "REVEAL", "PUNISHMENT", "LINEUP_PUNISH", "SUMMARY"]
+        },
+        "roundNumber": { "type": "integer" },
+        "hostUid": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "guestUid": { "type": "string", "maxLength": 64 },
+        "hostAccountKey": { "type": "string", "maxLength": 48 },
+        "guestAccountKey": { "type": "string", "maxLength": 48 },
+        "host": { "type": "object", "description": "Active host slot including bounded display name and optional socialHandle (<= 32 chars)." },
+        "guest": { "type": "object", "description": "Guest slot (empty or active) including bounded display name and optional socialHandle (<= 32 chars)." },
+        "questionIds": { "type": "array" },
+        "questionOrders": { "type": "array" },
+        "questionIndex": { "type": "integer" },
+        "questionStartedAtMs": { "type": "integer" },
+        "revealCorrectIndex": { "type": "integer" },
+        "winnerUid": { "type": "string", "maxLength": 64 },
+        "loserUid": { "type": "string", "maxLength": 64 },
+        "endReason": {
+          "type": "string",
+          "enum": ["", "HEARTS_DEPLETED", "HP_DEPLETED", "SHAME_DEPLETED", "COMPLETED_TIE", "COMPLETED_SCORE", "FORFEIT"]
+        },
+        "lastRoundHeadline": { "type": "string", "maxLength": 160 },
+        "settlement": { "type": "object" },
+        "punishHits": { "type": "integer" },
+        "punishLog": { "type": "array" },
+        "loserAllDefeated": { "type": "boolean" },
+        "lineupHits": { "type": "integer" },
+        "lineupMessage": { "type": "string", "maxLength": 120 },
+        "rematchRoomCode": { "type": "string", "maxLength": 8 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "code", "isPublic", "baseQuestionTimeMs", "difficultyStage", "phase", "roundNumber",
+        "hostUid", "guestUid", "hostAccountKey", "guestAccountKey", "host", "guest",
+        "questionIds", "questionOrders", "questionIndex", "questionStartedAtMs",
+        "revealCorrectIndex", "winnerUid", "loserUid", "endReason", "lastRoundHeadline",
+        "settlement", "punishHits", "punishLog",
+        "loserAllDefeated", "lineupHits", "lineupMessage", "rematchRoomCode",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "MultiplayerPoke": {
+      "title": "MultiplayerPoke",
+      "description": "Ephemeral 1v1 battle poke/invitation between online players (zero PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 12, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "fromUid": { "type": "string", "minLength": 8, "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "fromName": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "fromProtagonistId": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "toUid": { "type": "string", "minLength": 8, "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "toName": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "roomCode": { "type": "string", "maxLength": 8 },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fromUid", "fromName", "fromProtagonistId", "toUid", "toName", "roomCode", "status", "createdAt", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Ephemeral 1-on-1 private message between players retained for 3 hours (zero PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 12, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "threadId": { "type": "string", "minLength": 17, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "fromUid": { "type": "string", "minLength": 8, "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "fromAccountKey": { "type": "string", "minLength": 4, "maxLength": 48, "pattern": "^[a-z0-9_-]+$", "description": "Optional non-reversible normalized sender account hash for 3-hour cross-tab persistence." },
+        "fromName": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "fromProtagonistId": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "toUid": { "type": "string", "minLength": 8, "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "toAccountKey": { "type": "string", "minLength": 4, "maxLength": 48, "pattern": "^[a-z0-9_-]+$", "description": "Optional non-reversible normalized recipient account hash for 3-hour cross-tab persistence." },
+        "toName": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "threadId", "fromUid", "fromName", "fromProtagonistId", "toUid", "toName", "text", "isRead", "createdAt", "updatedAt"]
+    },
+    "HeadToHeadRecord": {
+      "title": "HeadToHeadRecord",
+      "description": "Immutable multiplayer match outcome between two accounts for entrance screen head-to-head stats (zero PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Z0-9_-]+$" },
+        "pairKey": { "type": "string", "minLength": 9, "maxLength": 100, "pattern": "^[a-z0-9_-]+$" },
+        "accountA": { "type": "string", "minLength": 4, "maxLength": 48, "pattern": "^[a-z0-9_-]+$" },
+        "accountB": { "type": "string", "minLength": 4, "maxLength": 48, "pattern": "^[a-z0-9_-]+$" },
+        "winnerAccount": { "type": "string", "maxLength": 48 },
+        "loserAccount": { "type": "string", "maxLength": 48 },
+        "isTie": { "type": "boolean" },
+        "isLineupPunish": { "type": "boolean" },
+        "roomCode": { "type": "string", "minLength": 4, "maxLength": 8, "pattern": "^[A-Z0-9]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "pairKey", "accountA", "accountB", "winnerAccount", "loserAccount", "isTie", "isLineupPunish", "roomCode", "createdAt"]
+    },
+    "LineupWallEntry": {
+      "title": "LineupWallEntry",
+      "description": "Immutable record wall entry when a player is sent into lineup punishment by an opponent, including parting message (zero PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "targetAccountKey": { "type": "string", "minLength": 4, "maxLength": 48, "pattern": "^[a-z0-9_-]+$" },
+        "targetName": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "targetProtagonistId": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "fromAccountKey": { "type": "string", "minLength": 4, "maxLength": 48, "pattern": "^[a-z0-9_-]+$" },
+        "fromName": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "fromProtagonistId": { "type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "message": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "roomCode": { "type": "string", "minLength": 4, "maxLength": 8, "pattern": "^[A-Z0-9]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "targetAccountKey", "fromAccountKey", "fromName", "fromProtagonistId", "message", "roomCode", "createdAt"]
+    },
+    "AccountUsernameClaim": {
+      "title": "AccountUsernameClaim",
+      "description": "Global unique reservation for a normalized non-reversible account hash to prevent duplicate account registrations across devices (zero PII).",
+      "type": "object",
+      "properties": {
+        "accountKey": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 48,
+          "pattern": "^[a-z0-9_-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["accountKey", "createdAt"]
+    },
+    "PlayerProgress": {
+      "title": "PlayerProgress",
+      "description": "Persistent cross-device per-stage game stats, unlocked stages, protagonist statuses, and compact match history keyed by non-reversible account hash (zero PII).",
+      "type": "object",
+      "properties": {
+        "accountKey": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 48,
+          "pattern": "^[a-z0-9_-]+$"
+        },
+        "selectedProtagonistId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "bossStatsJson": { "type": "string", "maxLength": 16000 },
+        "clearedStageIds": { "type": "array" },
+        "protagonistPunishJson": { "type": "string", "maxLength": 2000 },
+        "statsBaselineJson": { "type": "string", "maxLength": 1000 },
+        "historyJson": { "type": "string", "maxLength": 24000 },
+        "allDefeatedCount": { "type": "integer" },
+        "highestUnlockedStage": { "type": "integer" },
+        "totalWins": { "type": "integer" },
+        "totalLosses": { "type": "integer" },
+        "totalSpankedBoss": { "type": "integer" },
+        "totalSpankedByBoss": { "type": "integer" },
+        "totalUltimateSpankedBoss": { "type": "integer" },
+        "totalUltimateSpankedByBoss": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "accountKey", "selectedProtagonistId", "bossStatsJson", "clearedStageIds",
+        "protagonistPunishJson", "statsBaselineJson", "historyJson",
+        "allDefeatedCount", "highestUnlockedStage", "totalWins", "totalLosses",
+        "totalSpankedBoss", "totalSpankedByBoss", "totalUltimateSpankedBoss",
+        "totalUltimateSpankedByBoss", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/test/{docId}": {
+      "schema": { "$ref": "#/entities/ConnectionTest" },
+      "description": "Read-only connection verification path for startup getDocFromServer check."
+    },
+    "/mp_presence/{uid}": {
+      "schema": { "$ref": "#/entities/MultiplayerPresence" },
+      "description": "Active player online and matchmaking presence heartbeats with optional accountKey deduplication."
+    },
+    "/mp_rooms/{roomCode}": {
+      "schema": { "$ref": "#/entities/MultiplayerRoom" },
+      "description": "Real-time 1v1 multiplayer math battle rooms with strict state-machine update rules, lineup punishment phase, and rematch room link."
+    },
+    "/mp_pokes/{pokeId}": {
+      "schema": { "$ref": "#/entities/MultiplayerPoke" },
+      "description": "Real-time online player poke battle invitations."
+    },
+    "/mp_direct_messages/{msgId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Real-time 1-on-1 private chat messages retained for 3 hours."
+    },
+    "/mp_h2h/{recordId}": {
+      "schema": { "$ref": "#/entities/HeadToHeadRecord" },
+      "description": "Immutable account-to-account multiplayer match outcome log."
+    },
+    "/mp_wall/{entryId}": {
+      "schema": { "$ref": "#/entities/LineupWallEntry" },
+      "description": "Immutable lineup punishment record wall entries displayed on the right side of the history tab."
+    },
+    "/mp_usernames/{accountKey}": {
+      "schema": { "$ref": "#/entities/AccountUsernameClaim" },
+      "description": "Global non-reversible account name reservations preventing duplicate registrations across devices."
+    },
+    "/mp_player_progress/{accountKey}": {
+      "schema": { "$ref": "#/entities/PlayerProgress" },
+      "description": "Cross-device per-stage progress, spanked/clear counts, unlocked stages, and compact match history (zero PII)."
+    }
+  }
+}
