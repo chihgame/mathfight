@@ -1,6 +1,6 @@
 {
   "name": "Remix 數學挑戰王",
-  "description": "",
+  "description": "歡迎來到《數學大對決》！挑戰 11 大主題關卡與即時 1v1 好友搶答對戰，限時最低 8 秒激發計算直覺，切換 6 位特色主角專屬技能，快來刷新你的最強連勝紀錄！",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

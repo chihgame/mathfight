@@ -4084,7 +4084,7 @@ export default function App() {
             }}
             className="order-1 shrink-0 whitespace-nowrap text-xl font-black tracking-tight text-white"
           >
-            數學挑戰王
+            數學大對決
           </button>
 
           <nav className="order-3 grid w-full grid-cols-5 gap-1 border-t border-slate-800/80 pt-2.5 text-center text-xs font-semibold sm:flex sm:items-center sm:justify-center sm:gap-6 sm:text-sm md:order-2 md:w-auto md:border-t-0 md:pt-0">

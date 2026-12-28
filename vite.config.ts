@@ -52,13 +52,13 @@ export default defineConfig(() => {
             origin = siteRaw.replace(/\/+$/, '');
           }
           if (!origin) return html;
-          const thumbPath = `${base}src/assets/images/app_share_thumbnail.jpg`;
+          const thumbPath = `${base}src/assets/images/math_duel_share_1798447137108.jpg`;
           const absoluteThumbUrl = `${origin}${thumbPath}`;
           const absolutePageUrl = `${origin}${base}`;
           let updated = html
-            .replace(/%BASE_URL%src\/assets\/images\/app_share_thumbnail\.jpg/g, absoluteThumbUrl)
+            .replace(/%BASE_URL%src\/assets\/images\/math_duel_share_1798447137108\.jpg/g, absoluteThumbUrl)
             .replace(
-              new RegExp(`${base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}src/assets/images/app_share_thumbnail\\.jpg`, 'g'),
+              new RegExp(`${base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}src/assets/images/math_duel_share_1798447137108\\.jpg`, 'g'),
               absoluteThumbUrl,
             );
           if (!updated.includes('property="og:url"')) {
