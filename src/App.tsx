@@ -85,6 +85,7 @@ import { PokeDockAndToast, type DmPartnerTarget } from './components/PokeDockAnd
 import { StartAuthScreen } from './components/StartAuthScreen';
 import { AdminPortalModal } from './components/AdminPortalModal';
 import { SheetConfirmModal, type SheetConfirmRequest } from './components/SheetConfirmModal';
+import { DesktopPlayTip } from './components/DesktopPlayTip';
 import {
   advanceNextOrFinalizeMatch,
   cleanupDuplicateAccountPresence,
@@ -4218,6 +4219,9 @@ export default function App() {
       </div>
 
       <main className="pb-12">
+        <div className="mx-auto max-w-6xl px-4 pt-3 lg:hidden">
+          <DesktopPlayTip />
+        </div>
         {activeTab === 'BOSS' && showAllDefeatedScreen && allProtagonistsDefeated ? (
           <AllDefeatedGameOverView
             playerName={playerName}

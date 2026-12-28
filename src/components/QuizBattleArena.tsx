@@ -16,6 +16,7 @@ import {
   type TriviaCategory,
 } from '../shared/gameData';
 import type { HeadToHeadSummary } from '../utils/firebaseMultiplayer';
+import { DesktopPlayTip } from './DesktopPlayTip';
 
 export interface ArenaProtagonist {
   name: string;
@@ -361,7 +362,7 @@ const DualPortraitOverlay: React.FC<DualPortraitOverlayProps> = ({
       )}
 
       {inSpankState && (
-        <span className="absolute inset-x-0 bottom-0 bg-fuchsia-950/92 px-1 py-0.5 text-center text-[10px] font-black tracking-tight text-fuchsia-200 border-t border-fuchsia-400/70">
+        <span className="absolute inset-x-0 bottom-0 border-t border-fuchsia-400/70 bg-fuchsia-950/92 px-0.5 py-0.5 text-center text-[8px] font-black tracking-tight text-fuchsia-200 sm:px-1 sm:text-[9px] lg:text-[10px]">
           打屁股狀態
         </span>
       )}
@@ -369,32 +370,32 @@ const DualPortraitOverlay: React.FC<DualPortraitOverlayProps> = ({
       {showRevealFx && (hpDelta < 0 || shameDelta < 0 || enteredSpank || recoveredSpank || shieldBlocked || healedHp > 0) && (
         <div className="pointer-events-none absolute -top-2 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-0.5 whitespace-nowrap">
           {hpDelta < 0 && (
-            <span className="rounded-md border border-orange-300/80 bg-red-600/95 px-1.5 py-0.5 font-mono-num text-[10px] font-black text-white shadow">
+            <span className="rounded border border-orange-300/80 bg-red-600/95 px-1 py-0.5 font-mono-num text-[8px] font-black text-white shadow lg:rounded-md lg:px-1.5 lg:text-[10px]">
               {hpDelta} HP
             </span>
           )}
           {shameDelta < 0 && (
-            <span className="rounded-md border border-pink-200/80 bg-fuchsia-600/95 px-1.5 py-0.5 font-mono-num text-[10px] font-black text-white shadow">
+            <span className="rounded border border-pink-200/80 bg-fuchsia-600/95 px-1 py-0.5 font-mono-num text-[8px] font-black text-white shadow lg:rounded-md lg:px-1.5 lg:text-[10px]">
               {shameDelta} 羞恥
             </span>
           )}
           {shieldBlocked && (
-            <span className="rounded-md border border-emerald-200/80 bg-emerald-600/95 px-1.5 py-0.5 text-[10px] font-black text-white shadow">
+            <span className="rounded border border-emerald-200/80 bg-emerald-600/95 px-1 py-0.5 text-[8px] font-black text-white shadow lg:rounded-md lg:px-1.5 lg:text-[10px]">
               護盾抵銷
             </span>
           )}
           {healedHp > 0 && (
-            <span className="rounded-md border border-amber-200/80 bg-amber-500/95 px-1.5 py-0.5 font-mono-num text-[10px] font-black text-slate-950 shadow">
+            <span className="rounded border border-amber-200/80 bg-amber-500/95 px-1 py-0.5 font-mono-num text-[8px] font-black text-slate-950 shadow lg:rounded-md lg:px-1.5 lg:text-[10px]">
               +{healedHp} HP
             </span>
           )}
           {enteredSpank && (
-            <span className="rounded-md border border-fuchsia-200/80 bg-pink-600/95 px-1.5 py-0.5 text-[10px] font-black text-white shadow">
+            <span className="rounded border border-fuchsia-200/80 bg-pink-600/95 px-1 py-0.5 text-[8px] font-black text-white shadow lg:rounded-md lg:px-1.5 lg:text-[10px]">
               進入打屁股
             </span>
           )}
           {recoveredSpank && (
-            <span className="rounded-md border border-sky-200/80 bg-sky-500/95 px-1.5 py-0.5 text-[10px] font-black text-slate-950 shadow">
+            <span className="rounded border border-sky-200/80 bg-sky-500/95 px-1 py-0.5 text-[8px] font-black text-slate-950 shadow lg:rounded-md lg:px-1.5 lg:text-[10px]">
               回復一般
             </span>
           )}
@@ -439,23 +440,23 @@ const StatBar: React.FC<StatBarProps> = ({ label, value, maxValue, kind, align =
   return (
     <div className="space-y-0.5">
       <div
-        className={`flex items-center justify-between gap-2 text-[11px] font-black ${
+        className={`flex items-center justify-between gap-1 text-[9px] font-black sm:gap-2 sm:text-[10px] lg:text-[11px] ${
           align === 'right' ? 'flex-row-reverse' : ''
         }`}
       >
-        <span className={`inline-flex items-center gap-1 ${textCls}`}>
+        <span className={`inline-flex items-center gap-0.5 sm:gap-1 ${textCls}`}>
           {kind === 'HP' ? (
-            <Heart className="h-3 w-3 fill-current" />
+            <Heart className="h-2.5 w-2.5 fill-current lg:h-3 lg:w-3" />
           ) : (
-            <Sparkles className="h-3 w-3" />
+            <Sparkles className="h-2.5 w-2.5 lg:h-3 lg:w-3" />
           )}
           <span>{label}</span>
         </span>
-        <span className={`font-mono-num ${isDanger ? 'text-rose-200' : 'text-slate-100'}`}>
+        <span className={`font-mono-num tabular-nums ${isDanger ? 'text-rose-200' : 'text-slate-100'}`}>
           {clamped}/{safeMax}
         </span>
       </div>
-      <div className="h-2.5 w-full overflow-hidden rounded-full border border-slate-700/80 bg-slate-950/85">
+      <div className="h-1.5 w-full overflow-hidden rounded-full border border-slate-700/80 bg-slate-950/85 sm:h-2 lg:h-2.5">
         <div
           className={`h-full rounded-full transition-all duration-300 ${fillCls} ${
             align === 'right' ? 'ml-auto' : ''
@@ -731,10 +732,10 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
   const effectKey = `${questionIndex}_${phase}`;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-4 sm:py-5">
+    <div className="mx-auto max-w-6xl px-2.5 py-2 sm:px-4 sm:py-5">
       {/* Top Info Strip */}
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 sm:mb-3 sm:text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {isMultiplayer ? (
             <span className="inline-flex items-center gap-1.5 font-bold text-amber-300">
               <Swords className="h-3.5 w-3.5" />
@@ -746,20 +747,23 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
             </span>
           )}
           <span aria-hidden="true">·</span>
-          <span className="font-mono-num">
+          <span className="font-mono-num tabular-nums">
             時限 {Math.round(questionDurationMs / 1000)} 秒
           </span>
         </div>
-        <div className="font-mono-num text-[11px] font-bold text-slate-300">
+        <div className="font-mono-num text-[11px] font-bold text-slate-300 tabular-nums">
           第 {questionIndex + 1} 題
         </div>
       </div>
 
+      {/* Dismissible Mobile-Only Tip */}
+      <DesktopPlayTip compact className="mb-2" />
+
       {/* Dual Character Portraits & HP/Shame Bars at Top */}
-      <div className="grid grid-cols-1 items-stretch gap-3.5 lg:grid-cols-[1fr_auto_1fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-1.5 sm:gap-3 lg:grid-cols-[1fr_auto_1fr] lg:gap-3.5">
         {/* Left: Player Card */}
         <div
-          className={`flex flex-col items-center gap-3 rounded-2xl border p-3.5 shadow-lg transition-colors sm:flex-row sm:items-center sm:gap-4 sm:p-4 ${
+          className={`flex flex-col items-center gap-1.5 rounded-xl border p-1.5 shadow-lg transition-colors sm:gap-2.5 sm:rounded-2xl sm:p-3 lg:flex-row lg:items-center lg:gap-4 lg:p-4 ${
             protagonist.inSpankState
               ? 'border-pink-400/90 bg-gradient-to-br from-pink-950/60 via-[#162038] to-[#162038]'
               : 'border-slate-700/80 bg-[#162038]'
@@ -768,7 +772,7 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
           <div className="relative shrink-0">
             <div
               key={`p-anim-${effectKey}`}
-              className={`relative h-52 w-[156px] overflow-hidden rounded-xl ring-2 transition-shadow sm:h-60 sm:w-[180px] lg:h-64 lg:w-48 ${
+              className={`relative h-[120px] w-[90px] overflow-hidden rounded-lg ring-2 transition-shadow sm:h-40 sm:w-[120px] sm:rounded-xl lg:h-64 lg:w-48 ${
                 protagonist.inSpankState ? 'ring-pink-400' : 'ring-amber-400'
               } ${protagAuraClass} ${protagAnimClass}`}
             >
@@ -794,7 +798,7 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
               {/* Shield ripple effect on block */}
               {phase === 'REVEAL' && protagonist.lastShieldBlocked && (
                 <div
-                  className="animate-shield-ripple pointer-events-none absolute inset-0 rounded-xl border-4 border-emerald-300 bg-emerald-400/20"
+                  className="animate-shield-ripple pointer-events-none absolute inset-0 rounded-lg border-4 border-emerald-300 bg-emerald-400/20 sm:rounded-xl"
                   aria-hidden="true"
                 />
               )}
@@ -809,7 +813,7 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
               {(protagUrgent || protagLowVital || useProtagAwkwardImg) && !useProtagSpankImg && !useProtagSpecialSpankImg && (
                 <svg
                   viewBox="0 0 24 24"
-                  className="animate-sweat-drop pointer-events-none absolute top-2 right-2 h-6 w-6 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]"
+                  className="animate-sweat-drop pointer-events-none absolute top-1 right-1 h-4 w-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] lg:top-2 lg:right-2 lg:h-6 lg:w-6"
                   aria-hidden="true"
                 >
                   <path
@@ -844,28 +848,28 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
             />
           </div>
 
-          <div className="w-full min-w-0 flex-1 space-y-2.5">
-            <div>
-              <div className="flex flex-wrap items-baseline gap-1.5">
-                <span className="truncate text-sm font-black text-white sm:text-base">
+          <div className="w-full min-w-0 flex-1 space-y-1 sm:space-y-1.5 lg:space-y-2.5">
+            <div className="text-center lg:text-left">
+              <div className="flex flex-wrap items-baseline justify-center gap-1 lg:justify-start lg:gap-1.5">
+                <span className="max-w-full truncate text-[11px] font-black leading-tight text-white sm:text-sm lg:text-base">
                   {protagonist.name}
                 </span>
-                <span className="text-[10px] font-bold text-amber-300">你</span>
+                <span className="text-[9px] font-bold text-amber-300 lg:text-[10px]">你</span>
                 {protagonist.streak >= 2 && (
-                  <span className="inline-flex items-center gap-0.5 font-mono-num text-[11px] font-bold text-amber-300">
-                    <Zap className="h-3 w-3" />
+                  <span className="inline-flex items-center gap-0.5 font-mono-num text-[9px] font-bold text-amber-300 tabular-nums sm:text-[10px] lg:text-[11px]">
+                    <Zap className="h-2.5 w-2.5 lg:h-3 lg:w-3" />
                     {protagonist.streak}連對
                   </span>
                 )}
               </div>
               {protagonist.socialHandle && (
-                <div className="truncate text-[10px] font-medium text-amber-200/80">
+                <div className="hidden truncate text-[10px] font-medium text-amber-200/80 sm:block">
                   {protagonist.socialHandle}
                 </div>
               )}
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-1 lg:space-y-1.5">
               <StatBar
                 label="HP"
                 value={protagonist.hp}
@@ -881,25 +885,25 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
             </div>
 
             {/* Ability Strip */}
-            <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-lg border border-slate-700/70 bg-[#0E1629] px-2.5 py-1.5 text-[11px]">
-              <span className="truncate font-bold text-sky-300">{protagonist.ability.name}</span>
+            <div className="flex flex-wrap items-center justify-center gap-1 rounded-md border border-slate-700/70 bg-[#0E1629] px-1.5 py-1 text-[9px] sm:justify-between sm:gap-1.5 sm:rounded-lg sm:px-2 sm:text-[10px] lg:px-2.5 lg:py-1.5 lg:text-[11px]">
+              <span className="hidden truncate font-bold text-sky-300 sm:inline">{protagonist.ability.name}</span>
               {protagonist.ability.isActiveSkill ? (
                 <button
                   type="button"
                   disabled={!canUseActiveSkill}
                   onClick={onTriggerActiveAbility}
-                  className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-black transition-colors ${
+                  className={`inline-flex w-full shrink-0 items-center justify-center gap-1 rounded px-1.5 py-1 text-[9px] font-black transition-colors sm:w-auto sm:rounded-md sm:px-2 sm:py-0.5 sm:text-[10px] ${
                     canUseActiveSkill
                       ? 'bg-sky-400 text-slate-950 hover:bg-sky-300'
                       : 'cursor-not-allowed bg-slate-800 text-slate-500'
                   }`}
                 >
-                  <Wand2 className="h-3 w-3" />
-                  <span>{activeButtonLabel}</span>
+                  <Wand2 className="h-2.5 w-2.5 shrink-0 sm:h-3 sm:w-3" />
+                  <span className="truncate">{activeButtonLabel}</span>
                 </button>
               ) : (
                 <span
-                  className={`inline-flex shrink-0 items-center gap-1 font-bold ${
+                  className={`inline-flex shrink-0 items-center gap-0.5 font-bold sm:gap-1 ${
                     protagonist.ability.kind === 'HEART_SHIELD'
                       ? protagonist.shieldUsed
                         ? 'text-slate-500'
@@ -911,7 +915,7 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
                         : 'text-sky-300'
                   }`}
                 >
-                  <ShieldCheck className="h-3 w-3" />
+                  <ShieldCheck className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
                   {protagonist.ability.kind === 'HEART_SHIELD'
                     ? protagonist.shieldUsed
                       ? '護盾已用'
@@ -928,10 +932,10 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
         </div>
 
         {/* Center: Countdown Ring & VS */}
-        <div className="flex shrink-0 flex-row items-center justify-center gap-3 lg:flex-col lg:gap-1 lg:px-1">
-          <div className="text-xs font-black tracking-widest text-amber-400">VS</div>
-          <div className="relative flex h-20 w-20 items-center justify-center">
-            <svg className="h-20 w-20 -rotate-90" viewBox="0 0 72 72">
+        <div className="flex shrink-0 flex-col items-center justify-center gap-0.5 px-0.5 lg:gap-1 lg:px-1">
+          <div className="text-[10px] font-black tracking-widest text-amber-400 sm:text-xs">VS</div>
+          <div className="relative flex h-11 w-11 items-center justify-center sm:h-16 sm:w-16 lg:h-20 lg:w-20">
+            <svg className="h-11 w-11 -rotate-90 sm:h-16 sm:w-16 lg:h-20 lg:w-20" viewBox="0 0 72 72">
               <circle cx="36" cy="36" r="30" fill="#0F172A" stroke="#1E293B" strokeWidth="5" />
               <circle
                 cx="36"
@@ -948,22 +952,25 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span
-                className={`font-mono-num text-2xl font-black leading-none ${
+                className={`font-mono-num text-sm font-black leading-none tabular-nums sm:text-xl lg:text-2xl ${
                   secondsLeft <= 3 && phase === 'QUESTION' ? 'text-rose-400' : 'text-white'
                 }`}
               >
                 {phase === 'COUNTDOWN' ? '準備' : secondsLeft}
               </span>
-              <span className="mt-0.5 font-mono-num text-[10px] font-bold text-slate-400">
+              <span className="mt-0.5 hidden font-mono-num text-[10px] font-bold text-slate-400 tabular-nums sm:block">
                 Q{questionIndex + 1}
               </span>
             </div>
           </div>
+          <span className="font-mono-num text-[9px] font-bold text-slate-400 tabular-nums sm:hidden">
+            Q{questionIndex + 1}
+          </span>
         </div>
 
         {/* Right: Opponent / Boss Card */}
         <div
-          className={`flex flex-col items-center gap-3 rounded-2xl border p-3.5 text-center shadow-lg transition-colors sm:flex-row-reverse sm:items-center sm:gap-4 sm:p-4 sm:text-right ${
+          className={`flex flex-col items-center gap-1.5 rounded-xl border p-1.5 text-center shadow-lg transition-colors sm:gap-2.5 sm:rounded-2xl sm:p-3 lg:flex-row-reverse lg:items-center lg:gap-4 lg:p-4 lg:text-right ${
             opponent.inSpankState
               ? 'border-pink-400/90 bg-gradient-to-bl from-pink-950/60 via-[#162038] to-[#162038]'
               : 'border-slate-700/80 bg-[#162038]'
@@ -972,7 +979,7 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
           <div className="relative shrink-0">
             <div
               key={`o-anim-${effectKey}`}
-              className={`relative h-52 w-[156px] overflow-hidden rounded-xl ring-2 transition-shadow sm:h-60 sm:w-[180px] lg:h-64 lg:w-48 ${
+              className={`relative h-[120px] w-[90px] overflow-hidden rounded-lg ring-2 transition-shadow sm:h-40 sm:w-[120px] sm:rounded-xl lg:h-64 lg:w-48 ${
                 opponent.inSpankState ? 'ring-pink-400' : 'ring-sky-400'
               } ${oppAuraClass} ${oppAnimClass}`}
             >
@@ -996,14 +1003,14 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
               )}
               {phase === 'REVEAL' && opponent.lastShieldBlocked && (
                 <div
-                  className="animate-shield-ripple pointer-events-none absolute inset-0 rounded-xl border-4 border-emerald-300 bg-emerald-400/20"
+                  className="animate-shield-ripple pointer-events-none absolute inset-0 rounded-lg border-4 border-emerald-300 bg-emerald-400/20 sm:rounded-xl"
                   aria-hidden="true"
                 />
               )}
               {(oppUrgent || oppLowVital || useOppAwkwardImg) && !useOppSpankImg && !useOppSpecialSpankImg && (
                 <svg
                   viewBox="0 0 24 24"
-                  className="animate-sweat-drop pointer-events-none absolute top-2 left-2 h-6 w-6 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]"
+                  className="animate-sweat-drop pointer-events-none absolute top-1 left-1 h-4 w-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)] lg:top-2 lg:left-2 lg:h-6 lg:w-6"
                   aria-hidden="true"
                 >
                   <path
@@ -1036,26 +1043,26 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
             />
           </div>
 
-          <div className="w-full min-w-0 flex-1 space-y-2.5">
-            <div>
-              <div className="flex flex-row-reverse flex-wrap items-baseline gap-1.5">
-                <span className="truncate text-sm font-black text-white sm:text-base">
+          <div className="w-full min-w-0 flex-1 space-y-1 sm:space-y-1.5 lg:space-y-2.5">
+            <div className="text-center lg:text-right">
+              <div className="flex flex-wrap items-baseline justify-center gap-1 lg:flex-row-reverse lg:justify-start lg:gap-1.5">
+                <span className="max-w-full truncate text-[11px] font-black leading-tight text-white sm:text-sm lg:text-base">
                   {opponent.name}
                 </span>
-                <span className="text-[10px] font-bold text-sky-300">
-                  {opponent.roleLabel ?? (isMultiplayer ? '連線對手' : '關主')}
+                <span className="text-[9px] font-bold text-sky-300 lg:text-[10px]">
+                  {opponent.roleLabel ?? (isMultiplayer ? '對手' : '關主')}
                 </span>
               </div>
               {opponent.socialHandle ? (
-                <div className="truncate text-[10px] font-medium text-sky-200/85">
+                <div className="hidden truncate text-[10px] font-medium text-sky-200/85 sm:block">
                   {opponent.socialHandle}
                 </div>
               ) : (
-                <div className="truncate text-[10px] text-slate-400">{opponent.tagline}</div>
+                <div className="hidden truncate text-[10px] text-slate-400 sm:block">{opponent.tagline}</div>
               )}
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-1 lg:space-y-1.5">
               <StatBar
                 label="HP"
                 value={opponent.hp}
@@ -1073,9 +1080,9 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
             </div>
 
             {/* Opponent Status Strip */}
-            <div className="flex flex-row-reverse flex-wrap items-center justify-between gap-1.5 rounded-lg border border-slate-700/70 bg-[#0E1629] px-2.5 py-1.5 text-[11px]">
+            <div className="flex flex-wrap items-center justify-center gap-1 rounded-md border border-slate-700/70 bg-[#0E1629] px-1.5 py-1 text-[9px] sm:flex-row-reverse sm:justify-between sm:gap-1.5 sm:rounded-lg sm:px-2 sm:text-[10px] lg:px-2.5 lg:py-1.5 lg:text-[11px]">
               <span
-                className={`font-mono-num font-black ${
+                className={`truncate font-mono-num font-black tabular-nums ${
                   phase === 'REVEAL' && revealData
                     ? oppIsCorrectInReveal
                       ? 'text-emerald-400'
@@ -1103,7 +1110,7 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
                           ? `剩 ${oppSecondsLeft} 秒`
                           : '思考作答中⋯⋯'}
               </span>
-              <span className="truncate text-[10px] text-slate-400">
+              <span className="hidden truncate text-[10px] text-slate-400 sm:inline">
                 {opponent.abilityName}
               </span>
             </div>
@@ -1113,32 +1120,32 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
 
       {/* Countdown Intro State */}
       {phase === 'COUNTDOWN' && (
-        <div className="mt-5 rounded-2xl border border-amber-400/30 bg-[#162038] p-7 text-center shadow-xl sm:p-9">
-          <p className="text-xs font-bold tracking-wide text-amber-300">
+        <div className="mt-3 rounded-2xl border border-amber-400/30 bg-[#162038] p-4 text-center shadow-xl sm:mt-5 sm:p-7 lg:p-9">
+          <p className="text-[11px] font-bold tracking-wide text-amber-300 sm:text-xs">
             無限回合雙血條對決 · {protagonist.name}（HP {protagonist.maxHp} / 羞恥 {protagonist.maxShame}）vs {opponent.name}（HP {opponent.maxHp} / 羞恥 {opponent.maxShame}）
           </p>
-          <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
+          <h2 className="mt-1.5 text-lg font-black text-white sm:mt-2 sm:text-2xl lg:text-3xl">
             {isMultiplayer
               ? `對決「${opponent.name}」即將開始！`
               : `第 ${teacher.stageNumber} 關 · 迎戰「${opponent.name}」！`}
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
+          <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-slate-300 sm:mt-3 sm:text-sm">
             不限題數，直到任一方 HP 或羞恥歸零分出勝負。詳細規則請見「規則說明」。
           </p>
 
           {isMultiplayer && (
-            <div className="mx-auto mt-5 max-w-lg rounded-2xl border border-sky-400/35 bg-[#0E1629] p-4 text-center shadow-inner">
+            <div className="mx-auto mt-3.5 max-w-lg rounded-2xl border border-sky-400/35 bg-[#0E1629] p-3 text-center shadow-inner sm:mt-5 sm:p-4">
               <div className="text-xs font-black tracking-wide text-sky-300">
                 與「{opponent.name}」的歷史交戰紀錄
               </div>
               {headToHead && headToHead.totalMatches > 0 ? (
-                <div className="mt-2.5 space-y-2">
+                <div className="mt-2 space-y-2 sm:mt-2.5">
                   <div className="flex flex-wrap items-center justify-center gap-4 text-base font-black">
-                    <span className="font-mono-num text-emerald-400">{headToHead.wins} 勝</span>
+                    <span className="font-mono-num text-emerald-400 tabular-nums">{headToHead.wins} 勝</span>
                     <span className="text-slate-600" aria-hidden="true">·</span>
-                    <span className="font-mono-num text-rose-400">{headToHead.losses} 敗</span>
+                    <span className="font-mono-num text-rose-400 tabular-nums">{headToHead.losses} 敗</span>
                     <span className="text-slate-600" aria-hidden="true">·</span>
-                    <span className="font-mono-num text-amber-300">{headToHead.ties} 平</span>
+                    <span className="font-mono-num text-amber-300 tabular-nums">{headToHead.ties} 平</span>
                   </div>
                 </div>
               ) : (
@@ -1146,7 +1153,7 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
                   首度交手！準備好搶答了嗎？
                 </div>
               )}
-              <div className="mt-2.5 text-[11px] font-semibold text-amber-300/90">
+              <div className="mt-2 text-[11px] font-semibold text-amber-300/90 sm:mt-2.5">
                 即將進入第 1 題⋯⋯
               </div>
             </div>
@@ -1156,21 +1163,21 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
 
       {/* Question & Options Stage */}
       {(phase === 'QUESTION' || phase === 'REVEAL') && question && (
-        <div className="mt-4 space-y-3.5">
+        <div className="mt-2.5 space-y-2 sm:mt-4 sm:space-y-3.5">
           {/* Waiting banner when player answered before opponent */}
           {phase === 'QUESTION' &&
             protagonist.answeredIndex !== null &&
             !opponent.answered && (
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-sky-400/50 bg-sky-950/60 px-4 py-2 text-xs font-bold text-sky-100">
-                <span>已鎖定答案，等待「{opponent.name}」作答⋯⋯</span>
-                <span className="font-mono-num text-sky-300">
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-sky-400/50 bg-sky-950/60 px-3 py-1.5 text-[11px] font-bold text-sky-100 sm:px-4 sm:py-2 sm:text-xs">
+                <span className="truncate">已鎖定答案，等待「{opponent.name}」作答⋯⋯</span>
+                <span className="shrink-0 font-mono-num text-sky-300 tabular-nums">
                   {isMultiplayer ? `剩 ${oppSecondsLeft} 秒` : '思考中'}
                 </span>
               </div>
             )}
 
           <div
-            className={`rounded-2xl bg-white p-5 text-slate-950 shadow-2xl sm:p-7 ${
+            className={`rounded-xl bg-white p-3 text-slate-950 shadow-2xl sm:rounded-2xl sm:p-5 lg:p-7 ${
               isSpecialQuestion
                 ? 'border-4 border-pink-500 ring-4 ring-pink-500/35'
                 : 'border border-slate-200'
@@ -1190,7 +1197,7 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
             </div>
 
             <h3
-              className="mt-2.5 text-xl font-black leading-snug text-slate-950 sm:text-2xl"
+              className="mt-1.5 text-[15px] font-black leading-snug text-slate-950 sm:mt-2.5 sm:text-xl lg:text-2xl"
               style={{ textWrap: 'balance' }}
             >
               {question.question}
@@ -1198,13 +1205,13 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
 
             {phase === 'REVEAL' && revealData && (
               <div
-                className={`mt-4 rounded-xl border px-4 py-3 text-sm ${
+                className={`mt-2.5 rounded-xl border px-3 py-2 text-xs sm:mt-4 sm:px-4 sm:py-3 sm:text-sm ${
                   revealData.isCorrect
                     ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
                     : 'border-rose-300 bg-rose-50 text-rose-950'
                 }`}
               >
-                <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="mb-1 flex flex-wrap items-center justify-between gap-1.5 sm:mb-1.5 sm:gap-2">
                   <span
                     className={`font-black ${
                       revealData.isCorrect ? 'text-emerald-800' : 'text-rose-800'
@@ -1216,12 +1223,12 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
                         ? '時間到未作答！'
                         : '答錯了！'}
                   </span>
-                  <span className="rounded-full bg-slate-900/10 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+                  <span className="rounded-full bg-slate-900/10 px-2 py-0.5 text-[10px] font-bold text-slate-700 sm:px-2.5 sm:text-[11px]">
                     雙方已作答 · 自動繼續中⋯⋯
                   </span>
                 </div>
 
-                <div className="whitespace-pre-line text-xs leading-relaxed text-slate-800 sm:text-sm">
+                <div className="whitespace-pre-line text-[11px] leading-relaxed text-slate-800 sm:text-xs lg:text-sm">
                   <span className="font-bold text-slate-950">解析：</span>
                   {revealData.explanation}
                 </div>
@@ -1230,7 +1237,7 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
           </div>
 
           {/* 4 Answer Buttons */}
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3">
             {question.options.map((optText, idx) => {
               const isEliminated = eliminatedIndices.includes(idx);
               const isYouPicked = protagonist.answeredIndex === idx;
@@ -1268,11 +1275,11 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
                     isEliminated
                   }
                   onClick={() => onSelectAnswer(idx)}
-                  className={`group flex min-h-[68px] items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all active:scale-[0.99] disabled:cursor-default ${btnStyle}`}
+                  className={`group flex min-h-[56px] flex-col items-stretch justify-center gap-1 rounded-xl border px-2.5 py-2 text-left transition-all active:scale-[0.99] disabled:cursor-default sm:min-h-[68px] sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-4 sm:py-3 ${btnStyle}`}
                 >
-                  <div className="flex items-center gap-3.5">
+                  <div className="flex min-w-0 items-center gap-2 sm:gap-3.5">
                     <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-mono-num text-sm font-black ${
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono-num text-xs font-black sm:h-9 sm:w-9 sm:rounded-lg sm:text-sm ${
                         isCorrect
                           ? 'bg-emerald-500 text-slate-950'
                           : isWrongPicked
@@ -1288,21 +1295,21 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
                     >
                       {OPTION_LETTERS[idx]}
                     </span>
-                    <span className="text-base font-bold leading-snug">{optText}</span>
+                    <span className="min-w-0 break-words text-[13px] font-bold leading-tight sm:text-base sm:leading-snug">{optText}</span>
                   </div>
 
-                  <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                  <div className="flex shrink-0 flex-wrap items-center justify-end gap-1 sm:gap-1.5">
                     {isEliminated && phase === 'QUESTION' && (
-                      <span className="text-[11px] font-bold text-slate-500">已排除</span>
+                      <span className="text-[10px] font-bold text-slate-500 sm:text-[11px]">已排除</span>
                     )}
                     {isYouPicked && (
-                      <span className="rounded bg-amber-400 px-1.5 py-0.5 text-[11px] font-black text-slate-950">
+                      <span className="rounded bg-amber-400 px-1 py-0.5 text-[9px] font-black text-slate-950 sm:px-1.5 sm:text-[11px]">
                         你的選擇
                       </span>
                     )}
                     {isOppPicked && (
                       <span
-                        className={`rounded px-1.5 py-0.5 text-[11px] font-black ${
+                        className={`rounded px-1 py-0.5 text-[9px] font-black sm:px-1.5 sm:text-[11px] ${
                           isCorrect
                             ? 'bg-sky-400 text-slate-950'
                             : 'bg-rose-400 text-slate-950'
@@ -1312,10 +1319,10 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
                       </span>
                     )}
                     {phase === 'REVEAL' && isCorrect && (
-                      <Check className="h-5 w-5 text-emerald-400" />
+                      <Check className="h-4 w-4 text-emerald-400 sm:h-5 sm:w-5" />
                     )}
                     {phase === 'REVEAL' && isWrongPicked && (
-                      <X className="h-5 w-5 text-rose-400" />
+                      <X className="h-4 w-4 text-rose-400 sm:h-5 sm:w-5" />
                     )}
                   </div>
                 </button>
