@@ -222,8 +222,8 @@ export const BOSS_PUNISH_MAP: Record<string, RearPunishAsset> = {
   },
   boss_mio: {
     image: '/src/assets/images/boss_mio_punish.jpg',
-    cx: 132,
-    cy: 256,
+    cx: 116,
+    cy: 252,
   },
   boss_anchor: {
     image: '/src/assets/images/boss_anchor_punish.jpg',
@@ -237,8 +237,8 @@ export const BOSS_PUNISH_MAP: Record<string, RearPunishAsset> = {
   },
   boss_queen: {
     image: '/src/assets/images/boss_queen_punish.jpg',
-    cx: 150,
-    cy: 220,
+    cx: 165,
+    cy: 280,
   },
   boss_luna: {
     image: '/src/assets/images/boss_luna_punish.jpg',
@@ -287,6 +287,11 @@ export const BOSS_SPECIAL_PUNISH_MAP: Record<string, RearPunishAsset> = {
     image: '/src/assets/images/boss_kotone_special.jpg',
     cx: 153,
     cy: 200,
+  },
+  boss_queen: {
+    image: '/src/assets/images/boss_queen_punish.jpg',
+    cx: 165,
+    cy: 280,
   },
   boss_luna: {
     image: '/src/assets/images/boss_luna_special.jpg',

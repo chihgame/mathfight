@@ -1534,6 +1534,7 @@ export default function App() {
               bossId: prev.boss.id,
               seedHint: Date.now() + nextIndex * 97,
             }),
+            { inSpankState: prev.bossInSpankState || prev.playerInSpankState },
           )
         : null;
 
@@ -3999,7 +4000,7 @@ export default function App() {
       lastRecoveredSpank: mathMatch.phase === 'REVEAL' && Boolean(mathMatch.lastBossOutcome?.recoveredFromSpankState),
       lastShieldBlocked: false,
       lastOutcomeTag: mathMatch.phase === 'REVEAL' ? mathMatch.lastBossOutcome?.outcomeTag ?? '' : '',
-      abilityName: '模擬真人答題',
+      abilityName: '',
       activeSkillUsed: false,
       comment: teacherFighter.comment,
     };

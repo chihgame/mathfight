@@ -454,19 +454,27 @@ export function simulateBossAnswer(
   question: TriviaQuestion,
   durationMs: number,
   rng: () => number = createTimeSeededRng(),
+  options?: { inSpankState?: boolean },
 ): BossSimulatedAnswer {
   const s = Math.max(1, Math.min(GAME_CONFIG.STAGE_COUNT, Math.round(stageNumber)));
-  // Smooth human-like accuracy: Stage 1 ~64.6%, ramping gently so Stage 11 (final boss) matches old Stage 6 (~90.6%)
-  let accuracy = 0.62 + s * 0.026;
+  // Smooth hidden accuracy ramp:
+  // Stage 1 ~72%, Stage 6 (溫雪菲) ~90.5% (previous final boss level), Stage 11 ~98%
+  let accuracy: number;
+  if (s <= 6) {
+    accuracy = 0.72 + ((s - 1) / 5) * (0.905 - 0.72);
+  } else {
+    accuracy = 0.905 + ((s - 6) / 5) * (0.98 - 0.905);
+  }
+
   if (question.isGiveaway || question.difficulty === 'EASY') {
-    accuracy += 0.05;
+    accuracy += 0.03;
   } else if (question.difficulty === 'HARD') {
-    accuracy -= 0.04;
+    accuracy -= 0.03;
   }
   if (question.isTrapWarning) {
     accuracy += 0.02;
   }
-  accuracy = Math.max(0.58, Math.min(0.91, accuracy));
+  accuracy = Math.max(0.68, Math.min(0.985, accuracy));
 
   const isCorrect = rng() < accuracy;
   const wrongIndices = [0, 1, 2, 3].filter((i) => i !== question.correctIndex);
@@ -474,45 +482,38 @@ export function simulateBossAnswer(
     ? question.correctIndex
     : wrongIndices[Math.floor(rng() * wrongIndices.length)] ?? 0;
 
-  // Stages 2-4: noticeably faster boss reactions, strictly capped at 5 seconds (5000ms)
-  let delayMs: number;
-  if (s >= 2 && s <= 4) {
-    const stageRanges: Record<number, { min: number; max: number }> = {
-      2: { min: 2600, max: 4800 },
-      3: { min: 2300, max: 4500 },
-      4: { min: 2000, max: 4200 },
-    };
-    const range = stageRanges[s];
-    let raw = range.min + rng() * (range.max - range.min);
-    if (question.difficulty === 'EASY' || question.isGiveaway) {
-      raw -= 300;
-    } else if (question.difficulty === 'HARD') {
-      raw += 300;
-    }
-    if (!isCorrect && rng() < 0.25) {
-      raw -= 400;
-    }
-    delayMs = Math.max(1200, Math.min(5000, durationMs - 700, Math.round(raw)));
+  // Smooth hidden reaction time ramp (ms):
+  // Stage 1: 3.2s - 5.2s, Stage 6 (溫雪菲): 1.6s - 2.8s (previous final boss speed), Stage 11: 0.9s - 1.65s
+  let minMs: number;
+  let maxMs: number;
+  if (s <= 6) {
+    const t = (s - 1) / 5;
+    minMs = 3200 - t * 1600;
+    maxMs = 5200 - t * 2400;
   } else {
-    // Balanced reaction speed ratio: Stage 1 relaxed (~5.5-8.7s of 15s), Stage 11 matches old Stage 6 (~1.6-2.8s of 10s)
-    const minRatio = Math.max(0.16, 0.39 - s * 0.021);
-    const maxRatio = Math.max(0.28, 0.61 - s * 0.03);
-    let ratio = minRatio + rng() * (maxRatio - minRatio);
-
-    if (question.difficulty === 'EASY' || question.isGiveaway) {
-      ratio -= 0.03;
-    } else if (question.difficulty === 'HARD') {
-      ratio += 0.04;
-    }
-
-    // Blunders occasionally happen quickly (like a real player misclicking)
-    if (!isCorrect && rng() < 0.25) {
-      ratio -= 0.05;
-    }
-
-    const clampedRatio = Math.max(0.15, Math.min(0.72, ratio));
-    delayMs = Math.max(1200, Math.min(durationMs - 700, Math.round(durationMs * clampedRatio)));
+    const t = (s - 6) / 5;
+    minMs = 1600 - t * 700;
+    maxMs = 2800 - t * 1150;
   }
+
+  let raw = minMs + rng() * (maxMs - minMs);
+  if (question.difficulty === 'EASY' || question.isGiveaway) {
+    raw -= 200;
+  } else if (question.difficulty === 'HARD') {
+    raw += 250;
+  }
+  if (!isCorrect && rng() < 0.25) {
+    raw -= 250;
+  }
+
+  const inSpankState = Boolean(options?.inSpankState);
+  if (inSpankState) {
+    // Hidden spank-state haste: opponent answers noticeably faster
+    raw *= 0.78;
+  }
+
+  const floorMs = inSpankState ? 700 : 850;
+  const delayMs = Math.max(floorMs, Math.min(durationMs - 600, Math.round(raw)));
 
   return {
     optionIndex,

@@ -1080,7 +1080,13 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
             </div>
 
             {/* Opponent Status Strip */}
-            <div className="flex flex-wrap items-center justify-center gap-1 rounded-md border border-slate-700/70 bg-[#0E1629] px-1.5 py-1 text-[9px] sm:flex-row-reverse sm:justify-between sm:gap-1.5 sm:rounded-lg sm:px-2 sm:text-[10px] lg:px-2.5 lg:py-1.5 lg:text-[11px]">
+            <div
+              className={`flex flex-wrap items-center gap-1 rounded-md border border-slate-700/70 bg-[#0E1629] px-1.5 py-1 text-[9px] sm:flex-row-reverse sm:gap-1.5 sm:rounded-lg sm:px-2 sm:text-[10px] lg:px-2.5 lg:py-1.5 lg:text-[11px] ${
+                opponent.abilityName
+                  ? 'justify-center sm:justify-between'
+                  : 'justify-center lg:justify-start'
+              }`}
+            >
               <span
                 className={`truncate font-mono-num font-black tabular-nums ${
                   phase === 'REVEAL' && revealData
@@ -1110,9 +1116,11 @@ export const QuizBattleArena: React.FC<QuizBattleArenaProps> = ({
                           ? `剩 ${oppSecondsLeft} 秒`
                           : '思考作答中⋯⋯'}
               </span>
-              <span className="hidden truncate text-[10px] text-slate-400 sm:inline">
-                {opponent.abilityName}
-              </span>
+              {opponent.abilityName && (
+                <span className="hidden truncate text-[10px] text-slate-400 sm:inline">
+                  {opponent.abilityName}
+                </span>
+              )}
             </div>
           </div>
         </div>
